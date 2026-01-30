@@ -1,0 +1,28 @@
+/* Global styles - minimal reset as MUI CssBaseline handles most */
+/* Atlassian-like scrollbars and body background */
+
+body {
+  margin: 0;
+  background-color: #F4F5F7; /* Atlassian Light Gray */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling for light mode */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F5F7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C1C7D0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A5ADBA;
+}
