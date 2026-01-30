@@ -1,6 +1,6 @@
 version: '3.8'
 services:
-  postgres:
+  db:
     image: postgres:15
     container_name: mini_linear_db
     environment:
@@ -11,6 +11,25 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d mini_linear"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    container_name: mini_linear_api
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://user:password@db:5432/mini_linear
+      PORT: 3000
+      JWT_SECRET: supersecretkey123
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   postgres_data:
+

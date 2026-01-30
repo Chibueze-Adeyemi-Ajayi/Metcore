@@ -1,94 +1,88 @@
-# Mini Linear - Project Management Tool
+# Mini Linear Backend
 
-This is a full-stack project and task management application built with Node.js, Express, Prisma, PostgreSQL, and React.
+The backend API for Mini Linear, a project management tool. Built with Node.js, Express, and Prisma.
 
 ## Features
 
-- **Authentication**: JWT-based secure signup and login.
-- **Projects**: Create projects, view projects your are a member of, add members by email.
-- **Tasks**: Create tasks, assign them, update status (Todo, In Progress, Done).
-- **Kanban Board**: Visual task management.
+- **Authentication**: JWT-based authentication for secure access.
+- **RBAC (Role-Based Access Control)**: Projects support `OWNER`, `ADMIN`, and `MEMBER` roles with specific permissions.
+- **Project Management**: CRUD operations for projects and members.
+- **Task Management**: Create, update, and assign tasks within projects.
+- **Real-time Validation**: Request validation using Zod with descriptive error messages.
+- **Centralized Error Handling**: Unified error response format across the entire API.
+- **API Documentation**: Interactive Swagger UI for easy testing.
 
 ## Tech Stack
 
-- **Backend**: Node.js, Express, TypeScript, Prisma ORM, PostgreSQL.
-- **Frontend**: React, TypeScript, Vite, Vanilla CSS.
-- **Database**: PostgreSQL (via Docker).
+- **Runtime**: Node.js
+- **Framework**: Express.js
+- **Language**: TypeScript
+- **ORM**: Prisma
+- **Database**: PostgreSQL
+- **Documentation**: Swagger (swagger-ui-express, swagger-jsdoc)
+- **Validation**: Zod
 
-## Setup Instructions
+## Getting Started
 
 ### Prerequisites
-- Node.js (v16+)
-- Docker & Docker Compose
-- npm
 
-### 1. Environment Variables
+- Node.js (v18+)
+- PostgreSQL database
 
-The project uses a local `.env` file in the root directory.
-Default content (already created):
-```
-DATABASE_URL="postgresql://user:password@localhost:5432/mini_linear?schema=public"
-PORT=3000
-JWT_SECRET=supersecretkey123
-```
+### Installation
 
-### 2. Start Database
+1. Navigate to the backend directory:
+   ```bash
+   cd backend
+   ```
 
-Run the database container:
-```bash
-docker-compose up -d
-```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-### 3. Install Dependencies
+3. Configure environment variables. Create a `.env` file based on the example:
+   ```env
+   DATABASE_URL="postgresql://user:password@localhost:5432/db"
+   PORT=3000
+   JWT_SECRET="your_jwt_secret"
+   ```
 
-Install backend dependencies:
-```bash
-npm install
-```
+4. Run database migrations:
+   ```bash
+   npx prisma migrate dev
+   ```
 
-Install frontend dependencies:
-```bash
-cd client
-npm install
-cd ..
-```
+5. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-### 4. Database Migration
+## Docker Setup
 
-Initialize the database schema:
-```bash
-npx prisma migrate dev --name init
-```
+To run the entire backend (API + Database) using Docker:
 
-### 5. Run the Application
+1. Ensure you have Docker and Docker Compose installed.
+2. Navigate to the backend directory:
+   ```bash
+   cd backend
+   ```
+3. Run the following command:
+   ```bash
+   docker-compose up --build
+   ```
 
-**Backend (Terminal 1):**
-```bash
-npm run dev
-```
+This will:
+- Spin up a PostgreSQL 15 database.
+- Build the backend API image.
+- Run database migrations automatically.
+- Expose the API at `http://localhost:3000`.
 
-**Frontend (Terminal 2):**
-```bash
-cd client
-npm run dev
-```
+## API Documentation
 
-Access the app at `http://localhost:5173`.
+Once the server is running, you can access the interactive API documentation at:
+`http://localhost:3000/api-docs`
 
-## Architecture Decisions
+## License
 
-- **Monorepo Structure**: Backend in root `src`, Frontend in `client` folder.
-- **Prisma**: Chosen for potential type-safety and ease of migration.
-- **Optimistic Updates**: enhancing UX for task status changes.
-- **Security**: 
-  - Passwords hashed with bcrypt.
-  - JWT used for stateless authentication.
-  - API protected by middleware verification.
-- **CSS**: Custom vanilla CSS variables for a consistent, dark-themed design system without heavy frameworks.
-
-## Future Improvements
-
-- **WebSockets**: Real-time updates for task board.
-- **Drag and Drop**: Using `react-beautiful-dnd` for better board interaction.
-- **Email Notifications**: For task assignment.
-- **Comments**: Adding storage for task comments.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
